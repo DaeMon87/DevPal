@@ -1,0 +1,12 @@
+.idea
+node_modules
+output
+DevPal.exe
+*.log
+replay_pid*.log
+test
+**/*_test.go
+.env
+.env.*
+**/secrets*
+**/*token*

@@ -1,0 +1,12 @@
+node_modules
+output
+public/assets
+data/*.db
+config/EnvironmentalConfig.json
+config/local/EnvironmentalConfig.json
+.env
+.env.*
+*.log
+.idea
+config/devpal.key
+config/local/devpal.key

@@ -1,0 +1,561 @@
+// DevPal layout styles. Colours and fonts come from hologram.scss variables.
+.site-main {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 3.5rem);
+  padding: 1.5rem 2rem 3rem;
+}
+
+// Page titles use Electrolize (hologram.scss defaults headings to Orbitron).
+// Electrolize ships a single weight, so avoid synthesized bold.
+.section-title {
+  font-family: var(--font-title);
+  font-weight: 400;
+}
+
+// Settings screen: section list on the left, fields on the right.
+.settings-layout {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.settings-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  position: sticky;
+  top: 4.5rem;
+}
+
+.settings-section-link {
+  text-align: left;
+  padding: 0.65rem 1rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+
+  &:hover { color: var(--text-primary); background: var(--cyan-dim); }
+  &.active { color: var(--cyan); border-left-color: var(--cyan); background: var(--cyan-dim); }
+}
+
+.settings-panel { max-width: 44rem; }
+
+.settings-group {
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem 0.25rem;
+  margin: 0 0 1.5rem;
+
+  legend {
+    padding: 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+}
+
+.settings-actions { display: flex; align-items: center; gap: 1rem; }
+.settings-note { color: var(--text-muted); font-size: 0.85rem; }
+.settings-message { margin-top: 1rem; &.error { color: var(--red); } &.success { color: var(--green); } }
+
+@media (max-width: 720px) {
+  .settings-layout { grid-template-columns: 1fr; }
+  .settings-sections { flex-direction: row; flex-wrap: wrap; position: static; }
+}
+
+// Settings entries use mixed-case Electrolize instead of hologram's all-caps Orbitron.
+.settings-layout {
+  .form-label,
+  .settings-section-link,
+  .settings-group legend {
+    font-family: var(--font-title);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: none;
+  }
+}
+
+.dir-list ul { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.dir-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  border-radius: var(--radius);
+  background: var(--bg-input);
+}
+.dir-path { flex: 1; min-width: 0; display: flex; flex-direction: column; font-family: var(--font-mono); overflow-wrap: anywhere; }
+.dir-scan-all { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+.dir-add { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; padding-top: 1.5rem; border-top: 1px solid rgba(0, 240, 255, 0.15); }
+
+// Dialogs open below the sticky nav bar (which stacks above page content) and never grow past the window.
+.modal-backdrop .modal { max-height: calc(100vh - var(--nav-height, 4rem) - 2rem); overflow-y: auto; box-sizing: border-box; }
+.modal-backdrop {
+  padding-top: var(--nav-height, 4rem);
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 11, 20, 0.75);
+}
+.modal {
+  max-width: 28rem;
+  padding: 1.5rem;
+  background: var(--bg-panel-solid);
+  border: 1px solid var(--red);
+  border-radius: var(--radius);
+  box-shadow: 0 0 20px var(--red-glow);
+  white-space: pre-line;
+
+  h2 { margin-top: 0; font-family: var(--font-title); font-weight: 400; color: var(--red); }
+  p { margin: 0 0 2rem; }
+}
+
+// Projects page: git details inside each card.
+.projects-toolbar { margin-bottom: 1rem; display: flex; gap: 0.5rem; }
+.modal.modal-form {
+  width: min(32rem, 92vw);
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px var(--cyan-glow);
+  h2 { color: var(--cyan); }
+  .settings-message { margin: 0 0 1.5rem; }
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 2rem; }
+.git-info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  font-size: 0.9rem;
+
+  dt { font-family: var(--font-title); color: var(--text-secondary); }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  code { font-family: var(--font-mono); color: var(--cyan); }
+}
+.badge-muted {
+  color: var(--text-muted);
+  background: rgba(224, 247, 255, 0.06);
+  border: 1px solid rgba(224, 247, 255, 0.2);
+  &::before { background: var(--text-muted); }
+}
+.git-subject { color: var(--text-secondary); }
+.git-fetched { display: block; color: var(--text-muted); }
+.warn-text { color: var(--amber); }
+
+// Project cards use the stock hologram card, one per row (about 3x the demo's width).
+// Only the title is clickable; the rest is plain, selectable text.
+.projects-grid { grid-template-columns: repeat(auto-fill, minmax(24rem, 34rem)); justify-content: start; }
+
+// Collapsible directory groups on the Projects page.
+.project-group { margin-bottom: 1rem; }
+.group-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.25rem;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  color: var(--cyan);
+
+  &:hover .group-name { text-shadow: 0 0 10px var(--cyan-glow); }
+  &[aria-expanded="true"] .group-chevron { transform: rotate(90deg); }
+}
+.group-chevron { display: inline-block; transition: transform 0.3s ease; }
+.group-name { overflow-wrap: anywhere; }
+.group-count { margin-left: auto; color: var(--text-muted); font-size: 0.9rem; }
+// Animates height by transitioning a grid row between 0fr and 1fr.
+.group-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
+
+  &.open { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+}
+.group-panel-inner { min-height: 0; overflow: hidden; }
+.group-panel-inner > .grid { padding-top: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  .group-panel, .group-chevron { transition: none; }
+}
+.project-title { cursor: pointer; width: fit-content; &:hover { text-shadow: 0 0 14px var(--cyan-glow); } }
+.card-subtitle { user-select: text; overflow-wrap: anywhere; }
+.card-body { user-select: text; }
+
+// Project data keeps its original case: Electrolize, no forced capitals.
+.projects-grid {
+  .card-title,
+  .card-subtitle,
+  .card-body,
+  .git-info dt,
+  .git-info dd,
+  .git-info code {
+    font-family: var(--font-title);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .card-title { font-size: 1.1rem; font-weight: 400; }
+  .card-subtitle { font-size: 0.85rem; }
+}
+
+.secret-row { display: flex; align-items: center; gap: 0.75rem; .form-input { flex: 1; } }
+
+// Bulk actions on the Projects page.
+.modal.modal-wide { width: min(44rem, 94vw); }
+// The commit dialog was 28rem wide (the .modal max-width); this is 70% wider, to fit a file tree.
+.modal.modal-commit { width: min(47.6rem, 96vw); max-width: none; }
+.branch-filter { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; .form-input { flex: 1; } }
+.branch-list {
+  max-height: 45vh;
+  overflow-y: auto;
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+}
+.branch-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.08);
+  font-family: var(--font-title);
+
+  &:last-child { border-bottom: 0; }
+  &:hover, &:focus-visible { background: var(--cyan-dim); outline: none; }
+  &.selected { background: var(--cyan-dim); box-shadow: inset 2px 0 0 var(--cyan); color: var(--cyan); }
+}
+.branch-name { overflow-wrap: anywhere; }
+.branch-chips { display: flex; gap: 0.4rem; flex-shrink: 0; }
+.branch-selected { margin-right: auto; align-self: center; overflow-wrap: anywhere; }
+
+.result-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  max-height: 50vh;
+  overflow-y: auto;
+
+  li { display: flex; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid rgba(0, 240, 255, 0.08); }
+  .badge { align-self: flex-start; flex-shrink: 0; min-width: 8.5rem; justify-content: center; }
+}
+.result-name { font-family: var(--font-title); }
+.result-message { color: var(--text-muted); font-size: 0.85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.profile-list { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; .profile-card { width: 100%; box-sizing: border-box; } }
+.profile-actions { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+
+// ── Single project page ──
+.back-link { display: inline-block; margin-bottom: 0.5rem; color: var(--text-secondary); text-decoration: none; font-family: var(--font-title); &:hover { color: var(--cyan); } }
+.project-detail .detail-card { margin-bottom: 1.5rem; max-width: 70rem; }
+.project-detail .card-title, .project-detail .card-subtitle, .project-detail .card-body { text-transform: none; letter-spacing: normal; font-family: var(--font-title); }
+.project-detail .card-title { font-size: 1.1rem; font-weight: 400; }
+.project-detail .git-info { max-width: 44rem; }
+// Overview and files stack in the main column. The git actions get their own column on the right.
+.detail-layout { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 1.5rem; align-items: start; max-width: 84rem; }
+.detail-main { min-width: 0; }
+.detail-layout .detail-card { max-width: none; }
+// Sticks just below the sticky nav bar (--nav-height is set from the bar's measured height).
+.actions-card { position: sticky; top: calc(var(--nav-height, 4rem) + 1rem); margin-bottom: 0; }
+.action-buttons { display: flex; flex-direction: column; gap: 0.6rem; .btn { width: 100%; justify-content: center; } }
+@media (max-width: 900px) { .detail-layout { grid-template-columns: 1fr; } .actions-card { position: static; order: -1; } }
+
+.change-groups { margin-bottom: 1rem; font-family: var(--font-title); }
+.change-section { border: 1px solid rgba(0, 240, 255, 0.15); border-radius: var(--radius); overflow: hidden; }
+// Solid header: the cyan tint is layered over the opaque panel colour, and the list scrolls below it, never behind it.
+.change-section-head {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem;
+  background: linear-gradient(var(--cyan-dim), var(--cyan-dim)), var(--bg-panel-solid);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.15); color: var(--cyan);
+}
+.change-section-body { max-height: 32vh; overflow-y: auto; }
+// With both lists open they share the space, so the dialog still fits on screen.
+.change-groups.both-open .change-section-t .change-section-body { max-height: 20vh; }
+.change-section-name.clickable { cursor: pointer; }
+.section-toggle { width: 1.2rem; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; font: inherit; line-height: 1; }
+.change-row { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.28rem; padding-bottom: 0.28rem; padding-right: 0.75rem; cursor: pointer; &:hover { background: var(--cyan-dim); } }
+.change-dir { cursor: default; .tree-chevron { cursor: pointer; } }
+.change-path { overflow-wrap: anywhere; }
+.change-row .change-path { flex: 1; }
+.change-orig { color: var(--text-muted); font-size: 0.8rem; }
+.change-count { margin-left: auto; color: var(--text-muted); font-size: 0.85rem; }
+.change-section-head .change-count { color: var(--text-secondary); }
+// .modal p adds a large bottom margin (for alert text); notes in the commit tree must not inherit it.
+.modal .change-empty { padding: 0.5rem 0.9rem; margin: 0; }
+// Untracked files: a separate section below a heavy amber dashed divider, collapsed by default.
+.change-section-u {
+  margin-top: 1.25rem; border-color: rgba(255, 184, 0, 0.3); border-top: 3px dashed var(--amber);
+  .change-section-head { background: linear-gradient(var(--amber-dim), var(--amber-dim)), var(--bg-panel-solid); color: var(--amber); border-bottom-color: rgba(255, 184, 0, 0.25); }
+  .change-section-body { max-height: 16vh; }
+  .change-row:hover { background: var(--amber-dim); }
+}
+.modal .change-note { margin: 0; padding: 0.5rem 0.9rem; color: var(--text-secondary); font-size: 0.85rem; background: rgba(255, 184, 0, 0.05); border-bottom: 1px solid rgba(255, 184, 0, 0.15); }
+
+// ── File list (GitLab-style table) ──
+.files-toolbar { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+select.form-input.ref-select {
+  width: auto; min-width: 12rem; padding: 0.45rem 2.2rem 0.45rem 0.75rem; font-size: 0.9rem;
+  // Branch and tag names are case-sensitive, so never fold their case in the list.
+  option, optgroup { text-transform: none; letter-spacing: normal; font-family: var(--font-body); }
+  optgroup { font-size: 0.9rem; }
+}
+.files-breadcrumb { flex: 1; font-family: var(--font-title); min-width: 8rem; overflow-wrap: anywhere; }
+.crumb { color: var(--cyan); cursor: pointer; &:hover { text-shadow: 0 0 8px var(--cyan-glow); } }
+.crumb-sep { margin: 0 0.35rem; color: var(--text-muted); }
+.crumb-last { color: var(--text-primary); }
+// Fixed height, so the page does not grow or shrink as you move between folders; long listings scroll inside.
+.files-scroll { height: 26rem; overflow-y: auto; border: 1px solid rgba(0, 240, 255, 0.1); border-radius: var(--radius); }
+.files-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-title);
+
+  th { text-align: left; font-weight: 400; color: var(--text-muted); padding: 0.5rem 0.75rem; border-bottom: 1px solid rgba(0, 240, 255, 0.15); position: sticky; top: 0; background: var(--bg-panel-solid); z-index: 1; }
+  td { padding: 0.45rem 0.75rem; border-bottom: 1px solid rgba(0, 240, 255, 0.08); vertical-align: middle; }
+  tr.clickable { cursor: pointer; &:hover td { background: var(--cyan-dim); } }
+}
+.files-commit { color: var(--text-secondary); max-width: 28rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.files-age { text-align: right; white-space: nowrap; color: var(--text-muted); width: 8rem; }
+.file-name { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-primary); }
+.file-size { margin-left: 0.75rem; color: var(--text-muted); font-size: 0.8rem; }
+.file-icon { width: 1.1rem; height: 1.1rem; flex-shrink: 0; &.folder { color: var(--cyan); } &.file, &.symlink { color: var(--text-secondary); } &.submodule { color: var(--amber); } }
+
+// ── Browse view: tree on the left, file on the right ──
+.browse-page { max-width: none; }
+.browse-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; .back-link { margin: 0; } }
+.browse-layout { display: grid; grid-template-columns: minmax(14rem, 22rem) 1fr; gap: 1rem; height: calc(100vh - 11rem); min-height: 24rem; }
+.tree-pane, .file-pane {
+  background: var(--bg-panel);
+  border: 1px solid rgba(0, 240, 255, 0.12);
+  border-radius: var(--radius-lg);
+  overflow: auto;
+  min-width: 0;
+}
+.tree-pane { padding: 0.5rem 0; font-family: var(--font-title); }
+.tree-root { padding: 0.35rem 0.75rem 0.6rem; color: var(--cyan); border-bottom: 1px solid rgba(0, 240, 255, 0.1); margin-bottom: 0.35rem; }
+.tree-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  padding-right: 0.5rem;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+
+  &:hover, &:focus-visible { background: var(--cyan-dim); outline: none; }
+  &.selected { background: var(--cyan-dim); box-shadow: inset 2px 0 0 var(--cyan); color: var(--cyan); }
+}
+.tree-chevron { width: 0.9rem; flex-shrink: 0; color: var(--text-muted); text-align: center; }
+.tree-name { overflow: hidden; text-overflow: ellipsis; }
+.tree-note { color: var(--text-muted); padding-top: 0.2rem; padding-bottom: 0.2rem; font-size: 0.85rem; &.error { color: var(--red); } }
+
+.file-pane { display: flex; flex-direction: column; &.empty { align-items: center; justify-content: center; color: var(--text-muted); font-family: var(--font-title); } }
+.file-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.9rem; border-bottom: 1px solid rgba(0, 240, 255, 0.12); font-family: var(--font-title); position: sticky; top: 0; left: 0; background: var(--bg-panel-solid); z-index: 1; }
+.file-crumbs { overflow-wrap: anywhere; }
+.file-meta { display: flex; align-items: center; gap: 1rem; color: var(--text-muted); white-space: nowrap; }
+.file-note { padding: 0.75rem 0.9rem; margin: 0; }
+// The file pane is the only scroller (both directions), so the line numbers always move with the code.
+// The code view is as tall as its content and at least as wide as the pane; a wide file widens it.
+.code-view { display: flex; align-self: flex-start; flex: none; min-width: 100%; width: max-content; font-family: "JetBrains Mono", var(--font-mono), monospace; font-size: 0.875rem; line-height: 1.5; }
+.code-gutter, .code-body { margin: 0; padding: 0.75rem 0; font: inherit; line-height: inherit; }
+.code-gutter { flex-shrink: 0; position: sticky; left: 0; background: var(--bg-panel-solid); padding-left: 0.9rem; padding-right: 0.9rem; text-align: right; color: var(--text-muted); user-select: none; border-right: 1px solid rgba(0, 240, 255, 0.1); }
+.code-body { flex: 1; padding-left: 1rem; padding-right: 1rem; user-select: text; tab-size: 4; white-space: pre; color: var(--text-primary); outline: none; }
+
+@media (max-width: 800px) { .browse-layout { grid-template-columns: 1fr; height: auto; } .tree-pane { max-height: 40vh; } .file-pane { min-height: 50vh; } }
+
+// Syntax colours for the file viewer (highlight.js token classes). All pass 4.5:1 on the panel background.
+// hologram.scss sets font-family/size on every <code> element, so the viewer must reset it explicitly.
+.code-body code { font: inherit; line-height: inherit; }
+.code-body .hljs { color: var(--text-primary); background: none; padding: 0; }
+.hljs-comment, .hljs-quote { color: rgba(224, 247, 255, 0.6); font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-doctag, .hljs-meta .hljs-keyword { color: var(--cyan); }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-template-variable { color: var(--green); }
+.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet { color: var(--amber); }
+.hljs-title, .hljs-title.class_, .hljs-title.function_, .hljs-section { color: #c792ff; }
+.hljs-type, .hljs-built_in, .hljs-class .hljs-title { color: #7ee0ff; }
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property, .hljs-params { color: #ffd479; }
+.hljs-name, .hljs-tag, .hljs-selector-class, .hljs-selector-id { color: #ff7d98; }
+.hljs-meta, .hljs-meta .hljs-string { color: #9fb4c9; }
+.hljs-deletion { color: var(--red); }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: bold; }
+
+// Projects listed in the "remove projects too?" dialog on the Settings page.
+.dir-remove-list { list-style: none; margin: 0 0 1rem; padding: 0; max-height: 14rem; overflow-y: auto; li { padding: 0.3rem 0; display: flex; flex-direction: column; } small { color: var(--text-muted); overflow-wrap: anywhere; } }
+
+// Environments screen: narrow list on the left, wide configuration area on the right.
+.env-layout {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.env-list {
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+}
+
+.env-toolbar {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.icon-btn-wrap { position: relative; display: inline-flex; }
+
+.icon-btn {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  svg { width: 1.1rem; height: 1.1rem; }
+}
+
+.icon-tooltip {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 10;
+  white-space: nowrap;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  background: var(--bg-dropdown);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+.env-empty { color: var(--text-muted); margin: 0.5rem 0; }
+
+.env-group-title {
+  margin: 0.75rem 0 0.25rem;
+  padding: 0 0.25rem 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+}
+
+.env-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0.25rem;
+  border-left: 2px solid transparent;
+
+  &:hover { background: var(--cyan-dim); }
+  &.is-selected { background: var(--cyan-dim); border-left-color: var(--cyan); }
+}
+
+.env-item-name {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding: 0.35rem 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.env-detail { min-width: 0; max-width: 60rem; }
+
+.env-add { position: relative; display: inline-flex; }
+
+.context-menu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  z-index: 20;
+  min-width: 11rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem 0;
+  background: var(--bg-dropdown);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: var(--radius);
+}
+
+.context-menu-item {
+  text-align: left;
+  padding: 0.45rem 0.9rem;
+  color: var(--text-primary);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+
+  &:hover, &:focus-visible { background: var(--cyan-dim); color: var(--cyan); outline: none; }
+}
+
+// ── Project plan: notes and tasks ──
+.plan-notes-link { margin: 0 0 0.75rem; a { color: var(--cyan); text-decoration: none; &:hover { text-shadow: 0 0 8px var(--cyan-glow); } } }
+.task-summary {
+  list-style: none; margin: 0 0 0.75rem; padding: 0; display: flex; flex-direction: column; gap: 0.5rem;
+  li { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+  .badge { flex-shrink: 0; min-width: 7.5rem; justify-content: center; }
+}
+.task-summary-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+.notes-editor { min-height: 18rem; font-family: var(--font-mono); font-size: 0.9rem; resize: vertical; text-transform: none; letter-spacing: normal; }
+.inline-actions { display: flex; gap: 0.75rem; margin-top: 0.75rem; }
+
+.task-form { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(12rem, 2fr) auto; gap: 0.75rem; margin-bottom: 1rem; .form-input { padding: 0.5rem 0.75rem; font-size: 0.9rem; } }
+@media (max-width: 700px) { .task-form { grid-template-columns: 1fr; } }
+.task-table {
+  width: 100%; border-collapse: collapse;
+  th { text-align: left; color: var(--text-secondary); font-weight: 400; padding: 0.4rem 0.6rem; border-bottom: 1px solid rgba(0, 240, 255, 0.15); }
+  td { padding: 0.6rem; border-bottom: 1px solid rgba(0, 240, 255, 0.08); vertical-align: top; }
+}
+.task-title { font-weight: 600; overflow-wrap: anywhere; }
+.task-desc { color: var(--text-secondary); overflow-wrap: anywhere; white-space: pre-wrap; }
+.task-status { white-space: nowrap; .badge { margin-right: 0.5rem; min-width: 7.5rem; justify-content: center; } }
+select.form-input.status-select { width: auto; padding: 0.3rem 2rem 0.3rem 0.6rem; font-size: 0.85rem; }
+
+// Rendered Markdown (notes). Text keeps its natural case, unlike the card chrome.
+.markdown {
+  text-transform: none; letter-spacing: normal; line-height: 1.6; overflow-wrap: anywhere; max-width: 60rem;
+  > :first-child { margin-top: 0; } > :last-child { margin-bottom: 0; }
+  h1, h2, h3, h4, h5, h6 { color: var(--cyan); font-weight: 400; margin: 1.25em 0 0.5em; line-height: 1.25; text-transform: none; letter-spacing: normal; }
+  h1 { font-size: 1.6rem; } h2 { font-size: 1.35rem; } h3 { font-size: 1.15rem; } h4, h5, h6 { font-size: 1rem; }
+  h1, h2 { padding-bottom: 0.3em; border-bottom: 1px solid rgba(0, 240, 255, 0.15); }
+  p, ul, ol, pre, blockquote { margin: 0 0 0.9em; }
+  ul, ol { padding-left: 1.6rem; ul, ol { margin: 0.25em 0 0; } }
+  li.md-task { list-style: none; margin-left: -1.2rem; input { margin-right: 0.5rem; } }
+  a { color: var(--cyan); }
+  code { font-family: var(--font-mono); font-size: 0.9em; color: var(--cyan); background: rgba(0, 240, 255, 0.08); padding: 0.1em 0.35em; border-radius: 3px; }
+  pre { background: var(--bg-panel-solid); border: 1px solid rgba(0, 240, 255, 0.12); border-radius: var(--radius); padding: 0.75rem 1rem; overflow-x: auto; code { background: none; padding: 0; color: var(--text-primary); white-space: pre; } }
+  blockquote { padding: 0.1rem 1rem; border-left: 3px solid var(--cyan); color: var(--text-secondary); }
+  hr { border: 0; border-top: 1px solid rgba(0, 240, 255, 0.2); margin: 1.25em 0; }
+}

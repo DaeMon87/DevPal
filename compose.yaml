@@ -1,0 +1,26 @@
+services:
+  devpal:
+    build:
+      context: .
+      args:
+        DEVPAL_UID: ${DEVPAL_UID:-1000}
+        DEVPAL_GID: ${DEVPAL_GID:-1000}
+    image: devpal:dev
+    ports:
+      - 9010:8080
+    # Run as the host user so git accepts the mounted repos (ownership check)
+    # and can write to them. Override DEVPAL_UID/DEVPAL_GID if yours differ.
+    user: "${DEVPAL_UID:-1000}:${DEVPAL_GID:-1000}"
+    environment:
+      DEVPAL_SQLITE_PATH: /data/devpal.db
+      # Settings (including the encrypted git token and its key) live on the
+      # data volume so they survive rebuilds.
+      DEVPAL_CONFIG_DIR: /data/config
+    volumes:
+      - devpal-data:/data
+      # Project directories DevPal can reach. Add /ThisRMyStuffs under
+      # Source Directories in Settings to scan it.
+      - /home/craiga/ThisRMyStuffs/code:/ThisRMyStuffs
+
+volumes:
+  devpal-data:
